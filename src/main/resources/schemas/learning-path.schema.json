@@ -1,0 +1,87 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://adaptivelearning.example/schemas/learning-path.schema.json",
+  "title": "LearningPath",
+  "type": "object",
+  "required": ["name", "nodes", "edges"],
+  "properties": {
+    "id": { "type": "integer" },
+    "name": { "type": "string", "minLength": 1 },
+    "description": { "type": "string" },
+    "isPublished": { "type": "boolean" },
+    "createdAt": { "type": "string", "format": "date-time" },
+    "updatedAt": { "type": "string", "format": "date-time" },
+    "nodes": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/Node" }
+    },
+    "edges": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/Edge" }
+    }
+  },
+  "$defs": {
+    "Node": {
+      "type": "object",
+      "required": ["reactFlowId", "type", "label", "positionX", "positionY"],
+      "properties": {
+        "id": { "type": "integer" },
+        "reactFlowId": { "type": "string" },
+        "type": {
+          "type": "string",
+          "enum": ["start", "end", "section", "group", "unit", "assessment"]
+        },
+        "label": { "type": "string" },
+        "description": { "type": "string" },
+        "duration": { "type": "integer" },
+        "difficulty": { "type": "string" },
+        "questions": { "type": "integer" },
+        "parentGroup": { "type": "string" },
+        "assignmentConditionsJson": { "type": "string" },
+        "positionX": { "type": "number" },
+        "positionY": { "type": "number" }
+      },
+      "additionalProperties": false
+    },
+    "Edge": {
+      "type": "object",
+      "required": ["reactFlowId", "sourceId", "targetId"],
+      "properties": {
+        "id": { "type": "integer" },
+        "reactFlowId": { "type": "string" },
+        "sourceId": { "type": "string" },
+        "targetId": { "type": "string" },
+        "label": { "type": "string" },
+        "rules": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/Rule" }
+        }
+      },
+      "additionalProperties": false
+    },
+    "Rule": {
+      "type": "object",
+      "required": ["ruleType", "metric", "operator"],
+      "properties": {
+        "id": { "type": "integer" },
+        "ruleType": {
+          "type": "string",
+          "enum": ["assessment", "unit"]
+        },
+        "metric": { "type": "string" },
+        "operator": {
+          "type": "string",
+          "enum": ["eq", "gt", "gte", "lt", "lte", "between"]
+        },
+        "value1": { "type": "string" },
+        "value2": { "type": "string" },
+        "logicalOperator": {
+          "type": "string",
+          "enum": ["and", "or"]
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

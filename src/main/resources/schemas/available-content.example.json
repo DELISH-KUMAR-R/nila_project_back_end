@@ -1,0 +1,30 @@
+{
+  "items": [
+    {
+      "id": "cmp-assess-math-1",
+      "title": "Math Module 1 Assessment",
+      "shortDescription": "Baseline math diagnostic used to route learners.",
+      "type": "assessment",
+      "approximateDurationMinutes": 35,
+      "metadata": {
+        "assessment": {
+          "maxScore": 100,
+          "passingScore": 50
+        }
+      }
+    },
+    {
+      "id": "cmp-unit-reading-1",
+      "title": "Reading & Comp Module",
+      "shortDescription": "Reading comprehension learning unit.",
+      "type": "unit",
+      "approximateDurationMinutes": 40,
+      "metadata": {
+        "unit": {
+          "recommendedMinutes": 40
+        }
+      }
+    }
+  ],
+  "totalCount": 2
+}

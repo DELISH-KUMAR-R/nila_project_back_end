@@ -1,0 +1,121 @@
+{
+  "name": "SAT Adaptive Test",
+  "description": "Example adaptive assessment flow with conditional math routing",
+  "isPublished": false,
+  "nodes": [
+    {
+      "reactFlowId": "node-start-1",
+      "type": "start",
+      "label": "Start Assessment",
+      "positionX": 280,
+      "positionY": 40
+    },
+    {
+      "reactFlowId": "node-math-1",
+      "type": "section",
+      "label": "Math Module 1",
+      "description": "Baseline math diagnostic",
+      "duration": 35,
+      "difficulty": "Medium",
+      "questions": 22,
+      "positionX": 260,
+      "positionY": 140
+    },
+    {
+      "reactFlowId": "node-group-1",
+      "type": "group",
+      "label": "Math Module 2 — Group",
+      "description": "Adaptive based on Module 1 performance",
+      "positionX": 240,
+      "positionY": 280
+    },
+    {
+      "reactFlowId": "node-easy-1",
+      "type": "section",
+      "label": "Math Module 2 — Easy",
+      "description": "Remedial math content",
+      "duration": 30,
+      "difficulty": "Easy",
+      "questions": 18,
+      "parentGroup": "Math Module 2 — Group",
+      "assignmentConditionsJson": "[{\"metric\":\"score\",\"operator\":\"lt\",\"threshold\":\"50\"}]",
+      "positionX": 80,
+      "positionY": 420
+    },
+    {
+      "reactFlowId": "node-advanced-1",
+      "type": "section",
+      "label": "Math Module 2 — Advanced",
+      "description": "Advanced math content",
+      "duration": 35,
+      "difficulty": "Advanced",
+      "questions": 22,
+      "parentGroup": "Math Module 2 — Group",
+      "assignmentConditionsJson": "[{\"metric\":\"score\",\"operator\":\"gte\",\"threshold\":\"50\"}]",
+      "positionX": 400,
+      "positionY": 420
+    },
+    {
+      "reactFlowId": "node-end-1",
+      "type": "end",
+      "label": "Complete Assessment",
+      "positionX": 280,
+      "positionY": 560
+    }
+  ],
+  "edges": [
+    {
+      "reactFlowId": "edge-1",
+      "sourceId": "node-start-1",
+      "targetId": "node-math-1",
+      "rules": []
+    },
+    {
+      "reactFlowId": "edge-2",
+      "sourceId": "node-math-1",
+      "targetId": "node-group-1",
+      "rules": []
+    },
+    {
+      "reactFlowId": "edge-3",
+      "sourceId": "node-group-1",
+      "targetId": "node-easy-1",
+      "rules": [
+        {
+          "ruleType": "assessment",
+          "metric": "score",
+          "operator": "between",
+          "value1": "0",
+          "value2": "49",
+          "logicalOperator": "and"
+        }
+      ]
+    },
+    {
+      "reactFlowId": "edge-4",
+      "sourceId": "node-group-1",
+      "targetId": "node-advanced-1",
+      "rules": [
+        {
+          "ruleType": "assessment",
+          "metric": "score",
+          "operator": "gte",
+          "value1": "50",
+          "logicalOperator": "and"
+        }
+      ]
+    },
+    {
+      "reactFlowId": "edge-5",
+      "sourceId": "node-easy-1",
+      "targetId": "node-end-1",
+      "rules": []
+    },
+    {
+      "reactFlowId": "edge-6",
+      "sourceId": "node-advanced-1",
+      "targetId": "node-end-1",
+      "rules": []
+    }
+  ]
+}

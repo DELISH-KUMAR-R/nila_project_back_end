@@ -1,0 +1,75 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://adaptivelearning.example/schemas/available-content.schema.json",
+  "title": "AvailableContentResponse",
+  "type": "object",
+  "required": ["items", "totalCount"],
+  "properties": {
+    "items": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/Component" }
+    },
+    "totalCount": {
+      "type": "integer",
+      "minimum": 0
+    }
+  },
+  "$defs": {
+    "Component": {
+      "type": "object",
+      "required": ["id", "title", "shortDescription", "type", "approximateDurationMinutes"],
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "shortDescription": { "type": "string" },
+        "type": {
+          "type": "string",
+          "enum": ["unit", "assessment"]
+        },
+        "approximateDurationMinutes": { "type": "integer", "minimum": 0 },
+        "metadata": {
+          "type": "object",
+          "properties": {
+            "assessment": {
+              "type": "object",
+              "required": ["maxScore", "passingScore"],
+              "properties": {
+                "maxScore": { "type": "integer" },
+                "passingScore": { "type": "integer" }
+              },
+              "additionalProperties": false
+            },
+            "unit": {
+              "type": "object",
+              "properties": {
+                "recommendedMinutes": { "type": "integer" }
+              },
+              "additionalProperties": false
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": { "properties": { "type": { "const": "assessment" } } },
+          "then": {
+            "required": ["metadata"],
+            "properties": {
+              "metadata": {
+                "required": ["assessment"],
+                "properties": {
+                  "assessment": {
+                    "required": ["maxScore", "passingScore"]
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  "additionalProperties": false
+}
